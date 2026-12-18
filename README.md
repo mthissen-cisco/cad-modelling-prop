@@ -24,6 +24,8 @@ python -m furniture "round table, diameter 120 cm, height 75 cm" -o out/table.st
 
 Bei einem unbekannten Möbel, einer Zahl ohne Einheit oder einem unlesbaren Maßstab bricht das Programm ab und schreibt keine Datei.
 
+Die beiden Beispielmodelle liegen zusätzlich als JSON vor, mit Maßen in Millimetern und den gemessenen Außenmaßen des STL: [examples/table.json](examples/table.json) und [examples/chair.json](examples/chair.json).
+
 ## Was der Prompt sagen kann
 
 Tisch: `Durchmesser`, `Höhe`, `Plattenstärke`, `Beindurchmesser`, `3` bis `8 Beine`, `Zarge`, `ohne Zarge`.

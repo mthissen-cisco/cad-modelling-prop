@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from furniture.cli import main
 from furniture.export import write_stl
 from furniture.model import build
 from furniture.prompt import ChairSpec, PromptError, TableSpec, parse_prompt
+from furniture.result import result_document
 
 TABLE_PROMPT = "runder Tisch, Durchmesser 120 cm, Höhe 75 cm, 4 Beine"
 CHAIR_PROMPT = "Stuhl, Sitzhöhe 45 cm, Breite 46 cm, Lehne 40 cm"
@@ -142,6 +144,25 @@ class MeshTests(unittest.TestCase):
         code = main(["Lampe, Höhe 30 cm", "-o", str(path)])
         self.assertEqual(code, 2)
         self.assertFalse(path.exists())
+
+    def test_result_json_for_table_and_chair(self) -> None:
+        root = Path("examples")
+        expected = {
+            "table.json": (TABLE_PROMPT, "table", 1200, 750),
+            "chair.json": (CHAIR_PROMPT, "chair", 460, 850),
+        }
+        for filename, (prompt, kind, size_x, size_z) in expected.items():
+            stl = self.tmp / filename.replace(".json", ".stl")
+            write_stl(build(parse_prompt(prompt)), stl)
+            fresh = result_document(prompt, _mesh(stl))
+            saved = json.loads((root / filename).read_text(encoding="utf-8"))
+            self.assertEqual(saved["prompt"], prompt)
+            self.assertEqual(saved["unit"], "mm")
+            self.assertEqual(saved["model"], fresh["model"])
+            self.assertEqual(saved["model"]["kind"], kind)
+            self.assertTrue(saved["mesh"]["watertight"])
+            self.assertAlmostEqual(saved["mesh"]["bounds_mm"]["size"][0], size_x, delta=2)
+            self.assertAlmostEqual(saved["mesh"]["bounds_mm"]["size"][2], size_z, delta=2)
 
     def test_parent_directory_in_output_is_rejected(self) -> None:
         code = main([TABLE_PROMPT, "-o", "out/../fremd.stl"])
