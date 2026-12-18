@@ -1,0 +1,36 @@
+{
+  "prompt": "Stuhl, Sitzhöhe 45 cm, Breite 46 cm, Lehne 40 cm",
+  "unit": "mm",
+  "model": {
+    "kind": "chair",
+    "seat_width": 460.0,
+    "seat_depth": 430.0,
+    "seat_height": 450.0,
+    "back_height": 400.0,
+    "seat_thickness": 25.0,
+    "leg_diameter": 30.0,
+    "scale": 1.0
+  },
+  "mesh": {
+    "watertight": true,
+    "triangles": 7080,
+    "volume_mm3": 9955927.1,
+    "bounds_mm": {
+      "min": [
+        -230.0,
+        -215.0,
+        0.0
+      ],
+      "max": [
+        230.0,
+        215.0,
+        850.0
+      ],
+      "size": [
+        460.0,
+        430.0,
+        850.0
+      ]
+    }
+  }
+}
