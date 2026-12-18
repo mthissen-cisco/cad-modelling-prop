@@ -26,6 +26,8 @@ Bei einem unbekannten Möbel, einer Zahl ohne Einheit oder einem unlesbaren Maß
 
 Die beiden Beispielmodelle liegen zusätzlich als JSON vor, mit Maßen in Millimetern und den gemessenen Außenmaßen des STL: [examples/table.json](examples/table.json) und [examples/chair.json](examples/chair.json).
 
+Für die Custom Item Library auf [collabexperience.com](https://collabexperience.com) liegt der Stuhl im Importformat `.vrcCustomItems.json`: [examples/stuhl.vrcCustomItems.json](examples/stuhl.vrcCustomItems.json). Das ist der Grundriss als geschlossener SVG-Pfad in Metern, dieselbe Struktur wie ein exportiertes Path-Shape-Objekt.
+
 ## Was der Prompt sagen kann
 
 Tisch: `Durchmesser`, `Höhe`, `Plattenstärke`, `Beindurchmesser`, `3` bis `8 Beine`, `Zarge`, `ohne Zarge`.

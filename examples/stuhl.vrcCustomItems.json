@@ -1,0 +1,30 @@
+{
+  "vrcCustomItems": [
+    {
+      "customItemBaseId": "bb0d027e-a290-5a7a-b796-94aaa294ceec",
+      "customItemName": "Stuhl",
+      "author": "Stuhl",
+      "description": "",
+      "version": "1",
+      "width": 0.46,
+      "height": 0.43,
+      "customItemParts": [
+        {
+          "data_deviceid": "pathShape",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "data_labelField": "{\"path\":\"M -0.200 -0.215 L 0.200 -0.215 L 0.200 0.175 L 0.230 0.175 L 0.230 0.215 L -0.230 0.215 L -0.230 0.175 L -0.200 0.175 Z\"}",
+          "data_tilt": 0,
+          "data_slant": 0,
+          "data_zPosition": 0
+        }
+      ],
+      "menuImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAA00lEQVR42u3dsQ0AEBRFUYspNfafQifRM4NE5JNT3AXeGeCl0dtUnJIRgAgIEAEBIiBABASIIYAICBBdAcm1aDMgQAQECBAgQIA8BwLo3PhAgAABAgQCECBAgAABAgQIECBAgAARECBAgAABAgQIECBAgAARECBAgAABAgQIECBAgAARECBAgAABAgQIECBAgAARECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAABAgQIECBAgAD5DESePoEICBABERAgAgJEQIAICBAFaAHmB60nXGMOsAAAAABJRU5ErkJggg==",
+      "addedAt": "2026-12-18T14:22:00.000Z",
+      "updatedAt": "2026-12-18T14:22:00.000Z"
+    }
+  ]
+}

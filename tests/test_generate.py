@@ -14,6 +14,7 @@ from furniture.export import write_stl
 from furniture.model import build
 from furniture.prompt import ChairSpec, PromptError, TableSpec, parse_prompt
 from furniture.result import result_document
+from furniture.vrc import chair_vrc_document
 
 TABLE_PROMPT = "runder Tisch, Durchmesser 120 cm, Höhe 75 cm, 4 Beine"
 CHAIR_PROMPT = "Stuhl, Sitzhöhe 45 cm, Breite 46 cm, Lehne 40 cm"
@@ -168,6 +169,40 @@ class MeshTests(unittest.TestCase):
         code = main([TABLE_PROMPT, "-o", "out/../fremd.stl"])
         self.assertEqual(code, 2)
         self.assertFalse(Path("fremd.stl").exists())
+
+
+class VrcFormatTests(unittest.TestCase):
+    def test_chair_matches_custom_item_shape(self) -> None:
+        saved = json.loads(Path("examples/stuhl.vrcCustomItems.json").read_text(encoding="utf-8"))
+        fresh = chair_vrc_document()
+        self.assertEqual(saved, fresh)
+        item = saved["vrcCustomItems"][0]
+        self.assertEqual(
+            set(item),
+            {
+                "customItemBaseId",
+                "customItemName",
+                "author",
+                "description",
+                "version",
+                "width",
+                "height",
+                "customItemParts",
+                "menuImage",
+                "addedAt",
+                "updatedAt",
+            },
+        )
+        part = item["customItemParts"][0]
+        self.assertEqual(part["data_deviceid"], "pathShape")
+        self.assertEqual(part["width"], 0)
+        self.assertEqual(part["height"], 0)
+        label = json.loads(part["data_labelField"])
+        self.assertEqual(set(label), {"path"})
+        self.assertTrue(label["path"].endswith("Z"))
+        self.assertEqual(item["width"], 0.46)
+        self.assertEqual(item["height"], 0.43)
+        self.assertTrue(item["menuImage"].startswith("data:image/png;base64,"))
 
 
 if __name__ == "__main__":
